@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maxwell | Student Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Maxwell, a creative student focused on design, technology and digital innovation."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="home-page">
+    <main class="home-intro">
+      <!-- 1. Welcome text: each word is its own <span> so it can animate in one after another.
+           --i is the word's position (0, 1, 2, 3); the CSS uses it to delay each word a little more. -->
+      <h1 class="welcome">
+        <span class="word" style="--i: 0">Welcome</span>
+        <span class="word" style="--i: 1">to</span>
+        <span class="word" style="--i: 2">Maxwell's</span>
+        <span class="word" style="--i: 3">Portfolio</span>
+      </h1>
+
+      <!-- 2. Your picture: put your photo in the images folder and name it profile.jpg -->
+      <img class="home-photo" src="images/profile.jpg" alt="Portrait of Maxwell" />
+
+      <!-- 3. Menu box
+           data-start / data-end = the seconds in welcome.m4a when that button lights up -->
+      <nav class="home-menu" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="projects.html" data-start="12" data-end="14.5">Projects</a>
+        <a href="about.html" data-start="15" data-end="18">About Me</a>
+        <a href="contact.html" data-start="18" data-end="20.5">Contact</a>
+      </nav>
+
+      <!-- 4. Welcome audio: your recording goes in the media folder, named welcome.m4a -->
+      <audio id="welcome-audio" src="media/welcome.m4a" preload="auto"></audio>
+      <button type="button" class="audio-toggle" id="audio-toggle">🔊 Click anywhere to hear a welcome</button>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
+  </body>
+</html>

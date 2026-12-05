@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects | Maxwell Portfolio</title>
+    <meta
+      name="description"
+      content="Design work by Maxwell: event campaigns, brand content and social media designs."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="dark-page">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand" aria-label="Maxwell home page">
+          <span class="brand-mark">M</span>
+          <span>Maxwell</span>
+        </a>
+
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="projects.html" class="active">Projects</a>
+          <a href="about.html">About Me</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero compact-hero">
+        <div class="container">
+          <h1>Projects</h1>
+        </div>
+      </section>
+
+      <section class="section gallery-section">
+        <!-- The fanned project cards are created by js/projects.js. Add or change projects there. -->
+        <div class="carousel" id="carousel" aria-label="Projects">
+          <div class="carousel-stage" id="carousel-stage"></div>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-nav prev" aria-label="Previous project">‹</button>
+            <button type="button" class="carousel-nav next" aria-label="Next project">›</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- The pop-up gallery that opens when a box is clicked -->
+    <dialog id="gallery" class="gallery-dialog" aria-labelledby="gallery-title">
+      <div class="gallery-top">
+        <h2 id="gallery-title"></h2>
+        <span id="gallery-count" class="gallery-count"></span>
+        <button type="button" class="gallery-close" aria-label="Close gallery">✕</button>
+      </div>
+
+      <div class="gallery-stage">
+        <button type="button" class="gallery-nav prev" aria-label="Previous design">‹</button>
+        <img id="gallery-image" alt="" />
+        <button type="button" class="gallery-nav next" aria-label="Next design">›</button>
+      </div>
+
+      <div class="gallery-thumbs" id="gallery-thumbs"></div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <div>
+          <a href="index.html" class="brand footer-brand">
+            <span class="brand-mark">M</span>
+            <span>Maxwell</span>
+          </a>
+        </div>
+        <p>© <span data-year></span> Maxwell. Creative digital student portfolio.</p>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/projects.js"></script>
+  </body>
+</html>
