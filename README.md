@@ -6,10 +6,11 @@ A responsive portfolio website showcasing my graphic design work: event campaign
 
 | Page | What it does |
 |---|---|
-| **Home** (`index.html`) | Animated welcome, profile photo and menu. Plays a recorded voice welcome on the visitor's first click, with each menu button lighting up as it is mentioned. |
-| **Projects** (`projects.html`) | A fanned carousel of project covers. Clicking a cover opens a full-screen gallery of every design in that project, with arrows, a preview strip, keyboard and swipe controls. |
-| **About Me** (`about.html`) | Split layout: a fixed photo panel beside my introduction, services, education, goals and interests. |
-| **Contact** (`contact.html`) | Clickable email and phone details. |
+| **Home** (`index.html`) | Animated welcome, profile photo, brief biography and menu. Plays a recorded voice welcome on the visitor's first click, with each menu button lighting up as it is mentioned. |
+| **Projects** (`projects.html`) | A fanned carousel of project covers. Clicking a cover opens a full-screen gallery of every design in that project, with a project description, arrows, a preview strip, keyboard and swipe controls. |
+| **About Me** (`about.html`) | Split layout: a fixed photo panel beside my introduction, services, technical skills, education (table), career aspirations and interests. |
+| **Planner** (`planner.html`) | Academic task planner: add tasks, mark them completed, delete them, filter by status, with a live progress summary. Tasks are saved in the browser (localStorage). |
+| **Contact** (`contact.html`) | Clickable email and phone details, plus a message form with JavaScript validation (no empty fields, valid email format, phone digits only). |
 
 ## Built with
 
@@ -33,12 +34,15 @@ student-portfolio/
 ├── index.html
 ├── about.html
 ├── projects.html
+├── planner.html
 ├── contact.html
 ├── css/
 │   └── style.css
 ├── js/
 │   ├── main.js        (menu and footer year, every page)
 │   ├── home.js        (welcome audio and button highlights)
+│   ├── planner.js     (task planner: add, complete, delete)
+│   ├── contact.js     (contact form validation)
 │   └── projects.js    (project list, carousel and gallery)
 ├── images/
 │   ├── profile.jpg
