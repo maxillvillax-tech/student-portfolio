@@ -1,6 +1,7 @@
 // ===== YOUR PROJECTS =====
 // Each project needs:
-//   title  - the project's name (shown at the top of its gallery, and read out by screen readers)
+//   title       - the project's name (shown at the top of its gallery, and read out by screen readers)
+//   description - a short summary, shown under the title when the gallery opens
 //   folder - where its images are, inside images/gallery/
 //   images - the file names, in the order visitors see them. The FIRST one is the cover box.
 //
@@ -10,6 +11,8 @@
 const projects = [
   {
     title: 'The Future Creative',
+    description:
+      'Event campaign for The Future Creative, a creative conference in Lagos: launch poster, ticket and partner announcements, a call for volunteers, a three-day countdown and a thank-you post.',
     folder: 'images/gallery/the-future-creative',
     images: [
       'cd-tfc-main.jpg',
@@ -25,6 +28,8 @@ const projects = [
   },
   {
     title: 'Jesus Fest 3.0',
+    description:
+      'Full campaign for Jesus Fest 3.0, “Metamorphosis”: the main event flyer, individual speaker and minister posters, sponsorship and volunteer calls, and a daily countdown series.',
     folder: 'images/gallery/jesus-fest',
     images: [
       'transfiguration.jpg',
@@ -43,6 +48,8 @@ const projects = [
   },
   {
     title: 'Brand With AB',
+    description:
+      'Social media content for Brand With AB, a branding programme for business owners: promotional flyers, monthly posts and educational carousels.',
     folder: 'images/gallery/brand-with-ab',
     images: [
       '10biz.jpg',
@@ -57,6 +64,8 @@ const projects = [
   },
   {
     title: 'QFixr',
+    description:
+      'Advertising designs for QFixr, a home repair service: ads that show everyday household problems and present QFixr as the quick, professional fix.',
     folder: 'images/gallery/qfixer',
     images: [
       'qfixr-ad10.jpg',
@@ -73,6 +82,7 @@ const projects = [
 const stage = document.getElementById('carousel-stage');
 const dialog = document.getElementById('gallery');
 const dialogTitle = document.getElementById('gallery-title');
+const dialogDesc = document.getElementById('gallery-desc');
 const dialogCount = document.getElementById('gallery-count');
 const dialogImage = document.getElementById('gallery-image');
 const thumbs = document.getElementById('gallery-thumbs');
@@ -168,6 +178,7 @@ arrangeCards();
 function openGallery(project) {
   currentProject = project;
   dialogTitle.textContent = project.title;
+  dialogDesc.textContent = project.description;
 
   // Small preview strip of every design in this project
   thumbs.innerHTML = '';

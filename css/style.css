@@ -962,7 +962,14 @@ th {
   gap: 12px;
   opacity: 0;
   animation: rise-in 0.7s ease forwards;
-  animation-delay: 2.4s;
+  animation-delay: 2.8s;
+}
+
+/* With an odd number of buttons, centre the last one on its own row */
+.home-menu a:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 6px);
 }
 
 .home-menu a {
@@ -992,7 +999,7 @@ th {
   padding: 6px 10px;
   opacity: 0;
   animation: rise-in 0.7s ease forwards;
-  animation-delay: 2.4s;
+  animation-delay: 2.8s;
 }
 
 .audio-toggle:hover,
@@ -1026,12 +1033,17 @@ th {
     grid-template-columns: 1fr;
     width: 100%;
   }
+
+  .home-menu a:last-child:nth-child(odd) {
+    width: 100%;
+  }
 }
 
 /* Visitors who turn off animations in their device settings see everything straight away */
 @media (prefers-reduced-motion: reduce) {
   .welcome .word,
   .home-photo,
+  .home-bio,
   .home-menu,
   .audio-toggle {
     animation: none;
@@ -1611,5 +1623,233 @@ a.contact-item:focus-visible .contact-label {
 
   .service:last-child:nth-child(odd) {
     max-width: none;
+  }
+}
+
+/* =========================================================
+   ADDED FOR THE COURSE BRIEF: home bio, skill tags,
+   project descriptions, planner and contact form (dark style)
+   ========================================================= */
+
+/* Home: brief biography (appears after the photo) */
+.home-bio {
+  max-width: 520px;
+  margin: 0;
+  color: #bbbbbb;
+  font-size: 1rem;
+  opacity: 0;
+  animation: rise-in 0.7s ease forwards;
+  animation-delay: 2.3s;
+}
+
+/* About: technical skills as bordered tags */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-tags li {
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Projects: description under the gallery title */
+.gallery-heading {
+  min-width: 0;
+}
+
+.gallery-desc {
+  margin: 0.25rem 0 0;
+  max-width: 720px;
+  color: #aaaaaa;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.gallery-top {
+  align-items: flex-start;
+}
+
+/* Shared: buttons and inputs on black pages */
+.dark-page .btn {
+  border-radius: 4px;
+}
+
+.dark-page .btn-primary {
+  background: #ffffff;
+  color: #000000;
+}
+
+.dark-page .btn:hover {
+  box-shadow: none;
+}
+
+.dark-page .field-group label {
+  color: #ffffff;
+}
+
+.dark-page .field-group input,
+.dark-page .field-group textarea,
+.dark-page .task-form-row input {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.dark-page .field-group input:focus,
+.dark-page .field-group textarea:focus,
+.dark-page .task-form-row input:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+  border-color: #ffffff;
+}
+
+.dark-page .field-group [aria-invalid="true"] {
+  border-color: #ff6b6b;
+}
+
+/* Brighter red and green so they're readable on black */
+.dark-page .error-message,
+.dark-page .form-status.error {
+  color: #ff6b6b;
+}
+
+.dark-page .form-status.success {
+  color: #4ade80;
+}
+
+/* Contact form */
+.contact-form-title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+}
+
+.contact-form {
+  max-width: 820px;
+}
+
+/* Planner */
+.planner-section {
+  padding-top: 0;
+}
+
+.dark-page .planner-panel,
+.dark-page .stat-card {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.dark-page .planner-panel h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.dark-page .stat-card span,
+.dark-page .progress-label-row {
+  color: #aaaaaa;
+}
+
+.dark-page .stat-card strong {
+  color: #ffffff;
+}
+
+.dark-page .progress-bar {
+  background: #222222;
+  border-radius: 2px;
+}
+
+.dark-page .progress-bar span {
+  background: #ffffff;
+  transition: width 0.4s ease; /* bar grows smoothly as tasks are completed */
+}
+
+.dark-page .filter-btn {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.dark-page .filter-btn.active {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.dark-page .task-item {
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  color: #ffffff;
+}
+
+.dark-page .task-item.completed .task-text {
+  color: #777777;
+}
+
+.dark-page .task-main {
+  cursor: pointer;
+}
+
+.dark-page .task-main input[type='checkbox'] {
+  accent-color: #ffffff;
+}
+
+.dark-page .task-btn {
+  border-radius: 4px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.dark-page .task-btn:hover,
+.dark-page .task-btn:focus-visible {
+  background: #ffffff;
+  color: #000000;
+}
+
+.dark-page .task-btn.delete {
+  color: #ff6b6b;
+  border-color: rgba(255, 107, 107, 0.5);
+}
+
+.dark-page .task-btn.delete:hover,
+.dark-page .task-btn.delete:focus-visible {
+  background: #ff6b6b;
+  color: #000000;
+}
+
+.dark-page .empty-state {
+  background: transparent;
+  color: #aaaaaa;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+/* Planner on tablets and phones: one column, smaller rows */
+@media (max-width: 900px) {
+  .planner-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .task-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .task-actions {
+    justify-content: flex-end;
   }
 }

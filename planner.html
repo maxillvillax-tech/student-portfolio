@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planner | Maxwell Portfolio</title>
+    <meta
+      name="description"
+      content="Maxwell's academic planner: add, complete and delete study tasks."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="dark-page">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand" aria-label="Maxwell home page">
+          <span class="brand-mark">M</span>
+          <span>Maxwell</span>
+        </a>
+
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="about.html">About Me</a>
+          <a href="planner.html" class="active">Planner</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero compact-hero">
+        <div class="container">
+          <p class="eyebrow">Academic planner</p>
+          <h1>Keep track of study tasks and deadlines.</h1>
+        </div>
+      </section>
+
+      <section class="section planner-section">
+        <div class="container planner-layout">
+          <!-- LEFT: progress summary (numbers are filled in by js/planner.js) -->
+          <aside class="planner-panel dashboard-panel" aria-label="Task summary">
+            <h2>Progress</h2>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span>Total</span>
+                <strong id="total-tasks">0</strong>
+              </div>
+              <div class="stat-card">
+                <span>Done</span>
+                <strong id="completed-tasks">0</strong>
+              </div>
+              <div class="stat-card">
+                <span>Pending</span>
+                <strong id="pending-tasks">0</strong>
+              </div>
+            </div>
+
+            <div class="progress-panel">
+              <div class="progress-label-row">
+                <span>Completed</span>
+                <span id="progress-percent">0%</span>
+              </div>
+              <div class="progress-bar" role="presentation">
+                <span id="progress-bar" style="width: 0%"></span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- RIGHT: add tasks, filter them and see the list -->
+          <div class="planner-panel">
+            <h2>Tasks</h2>
+
+            <form class="task-form-row" id="task-form">
+              <label for="task-input" class="sr-only">New task</label>
+              <input id="task-input" type="text" placeholder="Add a new academic task..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary">Add task</button>
+            </form>
+
+            <div class="filter-row" role="group" aria-label="Show tasks">
+              <button type="button" class="filter-btn active" data-filter="all">All</button>
+              <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+              <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <ul class="task-list" id="task-list" aria-live="polite"></ul>
+            <p class="empty-state hidden" id="empty-state">No tasks here yet.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <div>
+          <a href="index.html" class="brand footer-brand">
+            <span class="brand-mark">M</span>
+            <span>Maxwell</span>
+          </a>
+        </div>
+        <p>© <span data-year></span> Maxwell. Creative digital student portfolio.</p>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/planner.js"></script>
+  </body>
+</html>

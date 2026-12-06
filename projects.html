@@ -34,6 +34,7 @@
           <a href="index.html">Home</a>
           <a href="projects.html" class="active">Projects</a>
           <a href="about.html">About Me</a>
+          <a href="planner.html">Planner</a>
           <a href="contact.html">Contact</a>
         </nav>
       </div>
@@ -61,7 +62,10 @@
     <!-- The pop-up gallery that opens when a box is clicked -->
     <dialog id="gallery" class="gallery-dialog" aria-labelledby="gallery-title">
       <div class="gallery-top">
-        <h2 id="gallery-title"></h2>
+        <div class="gallery-heading">
+          <h2 id="gallery-title"></h2>
+          <p id="gallery-desc" class="gallery-desc"></p>
+        </div>
         <span id="gallery-count" class="gallery-count"></span>
         <button type="button" class="gallery-close" aria-label="Close gallery">✕</button>
       </div>
